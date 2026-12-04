@@ -34,17 +34,16 @@ gives its name, why it matters, and the next step in bold.
 - Old qualifying-resources switch renamed in two scenario files. Every lever name in the three
   scenario files exists in the 4.0.6 model.
 - One load-check run per scenario.
+- Start-year files on a 2024 basis from Rutgers' own forecasts (`build_start_year.py`): `SYCEU` from `BCEU`,
+  `SYAADTbVT` from `BAADTbVT`, `SYNoEVC` from `BNoEVC` (4,396 chargers).
 
 ## A. File conversions (4.0.4 layout to 4.0.6)
 
 | id | who | item |
 |---|---|---|
-| A1 | C | **Start-year EV chargers (`SYNoEVC`).** The model reads one cell as the start-year count. Rutgers' file holds their 2021 count (2,694); 4.0.6 starts in 2024 (published 4,674; Rutgers' own 2024 forecast 4,396). Wrong start value shifts charger growth. **Next: write Rutgers' own 2024 forecast value (`BNoEVC`), per the start-year rule.** |
-| A2 | C | **Start-year vehicle distance (`SYAADTbVT`, 2 files).** Rutgers' values are for 2020; 4.0.6 expects 2024. Rutgers changed only the LDV and HDV rows. **Next: write the 2024 values from Rutgers' own distance forecast (`BAADTbVT`), per the start-year rule.** |
 | A3 | C | **Freight ZEV standards (`BRZSPbS`, 2 freight files).** Rutgers' files end in 2050; the 4.0.6 files run to 2060. The model ran, so this may not matter. **Next: confirm the model does not read past 2050; if it does, extend with the 2050 value.** |
-| A4 | C | **Start-year building energy (`SYCEU`).** Must equal `BCEU` in the start year. The CSVs are published 4.0.6 while `BCEU` is Rutgers'. **Next: rebuild from Rutgers' `BCEU` 2024 column.** |
-| A4.1 | C | **Start-year vehicles (`SYVbT`, 2 files).** Rutgers' stock is on their 4.0.4 basis; 4.0.6 needs 2024. **Next: find how Rutgers built it from PATHWAYS, pull the 2024 PATHWAYS stock, and replicate.** |
-| A4.2 | C | **Start-year distributed capacity (`SYDEC`).** Rutgers' file as delivered; year basis not yet checked. **Next: find Rutgers' source and its 2024 value.** |
+| A4.1 | C | **Start-year vehicles (`SYVbT`, 2 files).** Rutgers' passenger LDV total (6,344,111) equals the PATHWAYS 2021 total; their EV counts (199,232 battery, 57,356 plug-in) sit between PATHWAYS Current Policy 2024 and 2025; other fuels are EI's 4.0.4 counts scaled by 0.984 to fit. PATHWAYS 2024 total is 6,397,546. **Next: read Rutgers' `Start Year Vehicles by Technology.xlsx` for their class mapping and EV source, then propose 2024 values to Olivia.** |
+| A4.2 | C | **Start-year distributed capacity (`SYDEC`).** Rutgers changed only solar PV: 4,093 MW total, against EI's 4.0.4 2,462 MW and published 4.0.6 2,752 MW. It may already be a recent-year value. **Next: find the year and source in Rutgers' workbook; compare with EIA distributed solar for New Jersey in 2024.** |
 | A5 | C | **Every cropped file: is the first kept year right?** 59 files lost their 2014-2024 columns. For each, confirm 4.0.6 reads the same years the file now holds, and that no file relied on a dropped year. **Next: check each file's `GET DIRECT` call in `EPS.mdl` against its header.** |
 | A6 | C | **Files 4.0.6 reads differently.** A file can keep its name and layout while the model uses it in a new way, as happened with the RPS files. **Next: for each of the 58 folders Rutgers changed, compare the 4.0.4 and 4.0.6 equations that read it.** |
 | A7 | C | **New 4.0.6 inputs with no Rutgers version.** 4.0.6 has files 4.0.4 lacked. Where one covers something Rutgers customized (clean electricity standard lists, data center load `BDCL`, new policy rows), Rutgers' intent may be missing. **Next: list files in 4.0.6 that are not in 4.0.4 and flag the ones tied to a Rutgers change.** |
