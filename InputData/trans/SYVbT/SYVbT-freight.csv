@@ -1,7 +1,7 @@
 Number of Vehicles,battery electric vehicle,natural gas vehicle,gasoline vehicle,diesel vehicle,plugin hybrid vehicle,LPG vehicle,hydrogen vehicle
-LDVs,953.0,174.0,88400.0,75553.0,3.0,15.0,0.0
-HDVs,54.0,1457.0,968.0,138408.0,0.0,78.0,0.0
-aircraft,0.0,0.0,0.0,18.0,0.0,0.0,0.0
-rail,0.0,0.0,0.0,648.0,0.0,0.0,0.0
-ships,0.0,0.0,0.0,6.0,0.0,0.0,0.0
-motorbikes,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+LDVs,6948,306,250988,204858,0,111,6
+HDVs,1354.6,786.2,843.0,87234.5,0.0,66.5,5.2
+aircraft,0,0,0,24,0,0,0
+rail,0,0,0,659,0,0,0
+ships,0,0,0,399,0,0,0
+motorbikes,0,0,0,0,0,0,0

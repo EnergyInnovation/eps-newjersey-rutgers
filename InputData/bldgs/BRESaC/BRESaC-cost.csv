@@ -1,7 +1,7 @@
 $/BTU,urban residential,rural residential,commercial
-heating,0.000423153855,0.000423153855,0.0002411237923
-cooling and ventilation,0.000423153855,0.000423153855,0.0002411237923
-envelope,0,0,0
-lighting,0,0,0
-appliances,0,0,0
-other component,0,0,0
+heating,0.0006839843749999999,0.0006839843749999999,0.0047201249999999995
+cooling and ventilation,0.0016836538461538462,0.0016836538461538462,0.01161876923076923
+envelope,0.0,0.0,0.0
+lighting,0.0,0.0,0.0
+appliances,0.0,0.0,0.0
+other component,0.0,0.0,0.0
